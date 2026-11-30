@@ -1,4 +1,6 @@
 const card = document.getElementById("cards")
+ function aff()
+{
 const movie = fetch("./data/flowers.json")
     .then(response => response.json())
     .then(data =>
@@ -30,3 +32,5 @@ const movie = fetch("./data/flowers.json")
     </div>`     
         })
     )
+}
+aff();

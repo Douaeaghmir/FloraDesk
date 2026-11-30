@@ -40,13 +40,24 @@
         </div>
     </section>
     <main>
-        <div></div>
+        <section>
+            <div class="bg-green-50 py-12 px-8 md:px-16">
+                <p class="text-green-700 font-semibold text-sm uppercase tracking-[3px] mb-3">SELECTION</p>
+                <div class="flex items-center justify-between">
+                    <h3>Notre Produit</h3>
+                    <a href="produit.html" class="text-green-700 font-semibold border border-green-700
+                  px-5 py-3 rounded-full hover:bg-green-700
+                  hover:text-white transition duration-300">Voir Tout</a>
+                </div>
+                <div id="cards" class=" max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
     </main>
     <footer class="bg-pink-100">
         <div class="flex items-center justify-between mx-8">
             <div class="flex items-center ">
                 <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
-                <p class="font-['poppins']">Agriculture is the foundation of life and the future of our planet.</p>
+                <p class="font-['poppins']">"Every seed holds a promise, and every plant tells a story."</p>
             </div>
             <div class="text-gray-400">&copy; 2026 Flore & Farme</div>
             <nav class="flex items-center  gap-4 list-none">
@@ -56,6 +67,6 @@
             </nav>
         </div>
     </footer>
+    <script type="module" src="src/js/accueil-render.js"></script>
 </body>
-
 </html>

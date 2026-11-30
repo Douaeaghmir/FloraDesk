@@ -13,7 +13,36 @@ async function affAllCards() {
     const categories = category(flowers);
 
     categories.aromatiques.forEach(flower => {
-        aromatiques.innerHTML += `
+        aromatiques.innerHTML += dislayCards(flower);
+    });
+    categories.interieur.forEach(flower => {
+        interieur.innerHTML += dislayCards(flower);
+    })
+    categories.arbre.forEach(flower => {
+        arbre.innerHTML += dislayCards(flower);
+    })
+    categories.Succulente.forEach(flower => {
+        Succulente.innerHTML += dislayCards(flower);
+    })
+    categories.ornementale.forEach(flower => {
+        ornementale.innerHTML += dislayCards(flower);
+    })
+
+}
+affAllCards();
+
+function category(flowers) {
+    const aromatiques = flowers.filter(flower => flower.category === "Aromatique")
+    const interieur = flowers.filter(flower => flower.category === "Plante d'intérieur")
+    const arbre = flowers.filter(flower => flower.category === "Arbre fruitier")
+    const Succulente = flowers.filter(flower => flower.category === "Succulente")
+    const ornementale = flowers.filter(flower => flower.category === "Plante ornementale")
+
+    return { aromatiques, interieur, arbre, Succulente, ornementale }
+}
+
+function dislayCards(flower) {
+    return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">
         <img src="${flower.image}" alt="${flower.name}"
              class="w-full h-60 object-cover">
@@ -31,16 +60,4 @@ async function affAllCards() {
             </div>
         </div>
     </div>`
-    });
-}
-affAllCards();
-
-function category(flowers) {
-    const aromatiques = flowers.filter(flower => flower.category === "Aromatique")
-    const interieur = flowers.filter(flower => flower.category === "Plante_d'intérieur")
-    const arbre = flowers.filter(flower => flower.category === "Arbre_fruitier")
-    const Succulente = flowers.filter(flower => flower.category === "Succulente")
-    const ornementale = flowers.filter(flower => flower.category === "Plante_ornementale")
-
-    return { aromatiques, interieur, arbre, Succulente, ornementale }
 }

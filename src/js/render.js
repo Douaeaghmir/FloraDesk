@@ -62,8 +62,8 @@ function dislayCards(flower) {
             </div>
         </div>
                 <div class="p-4 flex items-center justify-between">
-        <button class="border border-green-100 bg-green-100 px-6 py-1 rounded text-green-600">Edit</buttom>
-        <button class="border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600">Delete</button>
+        <button class="border border-green-100 bg-green-100 px-6 py-1 rounded text-green-600 hover:text-green-100 hover:bg-green-600">Edit</buttom>
+        <button class="border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
         </div>
     </div>`
 }

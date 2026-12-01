@@ -31,6 +31,9 @@ async function affAllCards() {
 affAllCards();
 
 function category(flowers) {
+
+    if(!flowers)
+        return;
     const aromatiques = flowers.filter(flower => flower.category === "Aromatique")
     const interieur = flowers.filter(flower => flower.category === "Plante d'intérieur")
     const arbre = flowers.filter(flower => flower.category === "Arbre fruitier")

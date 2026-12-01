@@ -46,9 +46,12 @@ function dislayCards(flower) {
         <img src="${flower.image}" alt="${flower.name}"
              class="w-full h-60 object-cover">
         <div class="p-4">
+            <div class="flex items-center justify-between">
             <h3 class="text-xl font-bold text-gray-800 mb-2">
                 ${flower.name}
             </h3>
+            ${flower.quantity < 6 ? `<p class="text-red-600 border border-red-100 rounded bg-red-100 py-1 px-2 mb-2 font-['poppins']">Critique stock</p>` : ''}
+            </div>
             <div class="flex items-center justify-between mb-4">
                 <p class="text-gray-500 text-sm">
                     Quantity: ${flower.quantity}

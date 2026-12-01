@@ -17,4 +17,4 @@ async function calcul() {
     total.textContent = sum;
     money.textContent = moneyAll;
 }
-calcul()
+calcul();

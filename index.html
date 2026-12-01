@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>FloraDesk</title>
+</head>
+
+<body>
+    <header class="bg-white border shadow-sm flex justify-around">
+        <div class="flex items-center">
+            <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
+            <h2 class="font-bold text-lg">Flore & Farme</h3>
+        </div>
+        <nav class="flex items-center justify-between gap-4 list-none">
+            <li> <a href="index.html" class="text-pink-400  border-b border-pink-400">Accueil</a></li>
+            <li> <a href="meteo.html">Météo</a></li>
+            <li> <a href="contacter-nous.html">Contacter-Nous</a></li>
+        </nav>
+    </header>
+    <section class="bg-[url('src/img/dash.jpeg')] h-[200px] bg-cover w-full">
+        <div class="flex items-center justify-around gap-4">
+            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
+                <img src="src/img/exchnage.jpeg" alt="plant" class="h-[50px] w-[50px] flex justify-self-start">
+                <p class="font-bold text-lg">0</p>
+                <p class="font-bold text-lg">P</p>
+            </span>
+            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
+                <img src="src/img/box.png" alt="box" class="h-[50px] w-[50px] flex justify-self-start">
+                <p class="font-bold text-lg">0</p>
+                <p class="font-bold text-lg">Q.T</p>
+            </span>
+            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
+                <img src="src/img/piggybank.jpeg" alt="moneybig" class="h-[50px] w-[50px] flex justify-self-start">
+                <p class="font-bold text-lg">0</p>
+                <p class="font-bold text-lg">DH</p>
+            </span>
+        </div>
+    </section>
+    <main>
+        <section>
+            <div class="bg-green-50 py-12 px-8 md:px-16">
+                <p class="text-green-700 font-semibold text-sm uppercase tracking-[3px] mb-3">SELECTION</p>
+                <div class="flex items-center justify-between">
+                    <h3>Notre Produit</h3>
+                    <a href="produit.html" class="text-green-700 font-semibold border border-green-700
+                  px-5 py-3 rounded-full hover:bg-green-700
+                  hover:text-white transition duration-300">Voir Tout</a>
+                </div>
+                <div id="cards" class=" max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-pink-100">
+        <div class="flex items-center justify-between mx-8">
+            <div class="flex items-center ">
+                <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
+                <p class="font-['poppins']">"Every seed holds a promise, and every plant tells a story."</p>
+            </div>
+            <div class="text-gray-400">&copy; 2026 Flore & Farme</div>
+            <nav class="flex items-center  gap-4 list-none">
+                <li> <a href="index.html" class="text-pink-400  border-b border-pink-400">Accueil</a></li>
+                <li> <a href="meteo.html">Météo</a></li>
+                <li> <a href="contacter-nous.html">Contacter-Nous</a></li>
+            </nav>
+        </div>
+    </footer>
+    <script type="module" src="src/js/accueil-render.js"></script>
+</body>
+</html>

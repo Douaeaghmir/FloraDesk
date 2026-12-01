@@ -1,7 +1,7 @@
 export async function fetchdata() {
     try {
         console.log("Chargement des données...");
-        const response =  await fetch("./data/flowers.json")
+        const response = await fetch("./data/flowers.json")
 
         if (!response.ok) {
             throw new Error("Erreur lors du chargement !")

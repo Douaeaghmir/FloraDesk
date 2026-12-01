@@ -27,7 +27,6 @@ async function affAllCards() {
     categories.ornementale.forEach(flower => {
         ornementale.innerHTML += dislayCards(flower);
     })
-
 }
 affAllCards();
 

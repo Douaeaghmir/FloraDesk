@@ -6,23 +6,30 @@ const cancel = document.getElementById("cancel");
 const editOverlay = document.getElementById("editOverlay");
 const cancelEdit = document.getElementById("cancelEdit");
 
+if (click && form && cancel) {
+    click.addEventListener('click', () => {
+        form.classList.remove("hidden");
+    })
+    cancel.addEventListener('click', () => {
+        form.classList.add("hidden");
+    })
+}
 
-click.addEventListener('click', () => {
+if (cancelEdit && editOverlay) {
+    cancelEdit.addEventListener("click", function () {
+        editOverlay.classList.add("hidden");
+    });
 
-    form.classList.remove("hidden");
-})
-cancel.addEventListener('click', () => {
-    form.classList.add("hidden");
-})
-cancelEdit.addEventListener("click", function () {
-    editOverlay.classList.add("hidden");
-});
+}
+
 document.addEventListener("click", async function (event) {
     if (event.target.classList.contains("btn-edit")) {
         const id = event.target.dataset.id;
         const data = await fetchdata();
+        console.log("Button ID:", id);
+        console.log("Plants:", data.plants);
         const plant = data.plants.find(p => p.id === id)
-        
+
         document.getElementById("editName").value = plant.name;
         document.getElementById("editScientificName").value = plant.scientificName;
         document.getElementById("editCategory").value = plant.category;

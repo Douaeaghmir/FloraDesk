@@ -12,7 +12,7 @@ async function calcul() {
 
     for (let i = 0; i < result.length; i++) {
         sum += result[i].quantity;
-        moneyAll += result[i].price;
+        moneyAll += result[i].price * result[i].quantity;
     }
     total.textContent = sum;
     money.textContent = moneyAll;

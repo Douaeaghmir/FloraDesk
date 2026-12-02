@@ -3,6 +3,7 @@ import { fetchdata } from "./api.js";
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
+const sortOrder = document.getElementById("sortOrder");
 let flowers = [];
 
 async function affAllCards() {
@@ -44,12 +45,20 @@ function filterPlants() {
             flower.category === categoryValue
         );
     }
+    const sortValue = sortOrder.value;
 
+if (sortValue === "az") {
+    console.log("hna")
+    filteredFlowers.sort((a, b) =>
+        a.name.localeCompare(b.name)
+    );
+}
     displayCards(filteredFlowers);
 }
 
 searchInput.addEventListener("input", filterPlants);
 categoryFilter.addEventListener("change", filterPlants);
+sortOrder.addEventListener("change", filterPlants);
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">

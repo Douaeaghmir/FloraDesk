@@ -1,17 +1,55 @@
 import { fetchdata } from "./api.js";
 
 const Allplants = document.getElementById("Allplants");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+let flowers = [];
+
 async function affAllCards() {
     const data = await fetchdata();
-    const flowers = data.plants;
 
+    flowers = data.plants;
+
+    displayCards(flowers);
+}
+function displayCards(plants) {
     Allplants.innerHTML = "";
-    flowers.forEach(flower => {
+    if (plants.length === 0) {
+        Allplants.innerHTML = `
+            <p class="col-span-full text-center text-gray-500 text-lg font-semibold py-10">
+                Aucune plante trouvée 🌱
+            </p>
+        `;
+        return;
+    }
+    plants.forEach(flower => {
         Allplants.innerHTML += dislayCards(flower);
     });
 }
-affAllCards();
 
+affAllCards();
+function filterPlants() {
+    let filteredFlowers = flowers;
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    filteredFlowers = filteredFlowers.filter(flower =>
+        flower.name.toLowerCase().includes(searchValue)
+    );
+
+    const categoryValue = categoryFilter.value;
+
+    if (categoryValue !== "all") {
+        filteredFlowers = filteredFlowers.filter(flower =>
+            flower.category === categoryValue
+        );
+    }
+
+    displayCards(filteredFlowers);
+}
+
+searchInput.addEventListener("input", filterPlants);
+categoryFilter.addEventListener("change", filterPlants);
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">

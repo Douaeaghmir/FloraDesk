@@ -16,6 +16,5 @@ document.addEventListener("click", async function (event) {
         const id = event.target.dataset.id;
         const data = await fetchdata();
         const plant = data.plants.find(p => p.id === id)
-        console.log(plant);
     }
 })

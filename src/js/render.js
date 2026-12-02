@@ -1,44 +1,16 @@
 import { fetchdata } from "./api.js";
 
-const aromatiques = document.getElementById("Aromatique");
-const interieur = document.getElementById("Plante_d'intérieur");
-const arbre = document.getElementById("Arbre_fruitier");
-const Succulente = document.getElementById("Succulente");
-const ornementale = document.getElementById("Plante_ornementale");
-
+const Allplants = document.getElementById("Allplants");
 async function affAllCards() {
     const data = await fetchdata();
     const flowers = data.plants;
-    console.log(flowers)
-    const categories = category(flowers);
 
-    categories.aromatiques.forEach(flower => {
-        aromatiques.innerHTML += dislayCards(flower);
+    Allplants.innerHTML = "";
+    flowers.forEach(flower => {
+        Allplants.innerHTML += dislayCards(flower);
     });
-    categories.interieur.forEach(flower => {
-        interieur.innerHTML += dislayCards(flower);
-    })
-    categories.arbre.forEach(flower => {
-        arbre.innerHTML += dislayCards(flower);
-    })
-    categories.Succulente.forEach(flower => {
-        Succulente.innerHTML += dislayCards(flower);
-    })
-    categories.ornementale.forEach(flower => {
-        ornementale.innerHTML += dislayCards(flower);
-    })
 }
 affAllCards();
-
-function category(flowers) {
-    const aromatiques = flowers.filter(flower => flower.category === "Aromatique")
-    const interieur = flowers.filter(flower => flower.category === "Plante d'intérieur")
-    const arbre = flowers.filter(flower => flower.category === "Arbre fruitier")
-    const Succulente = flowers.filter(flower => flower.category === "Succulente")
-    const ornementale = flowers.filter(flower => flower.category === "Plante ornementale")
-
-    return { aromatiques, interieur, arbre, Succulente, ornementale }
-}
 
 function dislayCards(flower) {
     return `

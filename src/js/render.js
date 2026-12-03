@@ -53,6 +53,11 @@ if (sortValue === "az") {
         a.name.localeCompare(b.name)
     );
 }
+else if (sortValue === "za") {
+    filteredFlowers.sort((a, b) =>
+        b.name.localeCompare(a.name)
+    );
+}
     displayCards(filteredFlowers);
 }
 

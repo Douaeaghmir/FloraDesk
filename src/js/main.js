@@ -1,5 +1,5 @@
 import { fetchdata , saveFlowers } from "./api.js";
-
+// import "./modifierPlant.js"
 if (document.getElementById("Allplants")) {
     import("./render.js");
 }
@@ -31,7 +31,7 @@ document.addEventListener("click", async function (event) {
         console.log("Button ID:", id);
         console.log("Plants:", data.plants);
         const plant = data.plants.find(p => p.id === id)
-
+        document.getElementById("editForm").dataset.id = id;
         document.getElementById("editName").value = plant.name;
         document.getElementById("editScientificName").value = plant.scientificName;
         document.getElementById("editCategory").value = plant.category;
@@ -56,7 +56,7 @@ const imageInput = document.getElementById("image");
 
 
 form.addEventListener("submit" , async function (event) {
-    event.preventDefault();
+    // event.preventDefault();
 
     const data = await fetchdata();
 
@@ -77,3 +77,34 @@ form.addEventListener("submit" , async function (event) {
     saveFlowers(flowers);
 
 })
+// window.addEventListener("load", function () {
+//     console.log(document.getElementById("editForm"));
+// });
+
+const editForm = document.getElementById("editForm");
+
+editForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const data = await fetchdata();
+    const flowers = data.plants;
+
+    const id = editForm.dataset.id;
+    const plant = flowers.find(p => p.id === id);
+
+    plant.name = document.getElementById("editName").value;
+    plant.scientificName = document.getElementById("editScientificName").value;
+    plant.category = document.getElementById("editCategory").value;
+    plant.exposition = document.getElementById("editExposition").value;
+    plant.watering = document.getElementById("editWatering").value;
+    plant.quantity = Number(document.getElementById("editQuantity").value);
+    plant.price = Number(document.getElementById("editPrice").value);
+    plant.image = document.getElementById("editImage").value;
+
+    saveFlowers(flowers);
+
+    editForm.reset();
+    document.getElementById("editOverlay").classList.add("hidden");
+
+    window.location.reload();
+});

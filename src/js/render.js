@@ -1,9 +1,10 @@
 import { fetchdata } from "./api.js";
-import { filterPlants } from "./filters.js";
 import { sortPlants } from "./sort.js";
+import { filterPlants } from "./filters.js";
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
+const sortOrder = document.getElementById("sortOrder");
 let flowers = [];
 
 async function affAllCards() {
@@ -35,6 +36,7 @@ function updatePlants() {
         categoryFilter.value
     );
 
+<<<<<<< HEAD
     filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
 
     displayCards(filteredFlowers);
@@ -42,6 +44,22 @@ function updatePlants() {
 searchInput.addEventListener("input", updatePlants);
 categoryFilter.addEventListener("change", updatePlants);
 sortOrder.addEventListener("change", updatePlants);
+=======
+    const categoryValue = categoryFilter.value;
+
+    if (categoryValue !== "all") {
+        filteredFlowers = filteredFlowers.filter(flower =>
+            flower.category === categoryValue
+        );
+    }
+    filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
+    displayCards(filteredFlowers);
+}
+
+searchInput.addEventListener("input", filterPlants);
+categoryFilter.addEventListener("change", filterPlants);
+sortOrder.addEventListener("change", filterPlants);
+>>>>>>> feature/inventory-sorting
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">

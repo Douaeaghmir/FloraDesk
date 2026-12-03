@@ -1,5 +1,5 @@
 import { fetchdata } from "./api.js";
-
+import { sortPlants } from "./sort.js";
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
@@ -45,19 +45,7 @@ function filterPlants() {
             flower.category === categoryValue
         );
     }
-    const sortValue = sortOrder.value;
-
-if (sortValue === "az") {
-    console.log("hna")
-    filteredFlowers.sort((a, b) =>
-        a.name.localeCompare(b.name)
-    );
-}
-else if (sortValue === "za") {
-    filteredFlowers.sort((a, b) =>
-        b.name.localeCompare(a.name)
-    );
-}
+    filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
     displayCards(filteredFlowers);
 }
 

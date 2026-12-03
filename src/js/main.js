@@ -1,5 +1,8 @@
 import { fetchdata } from "./api.js";
 
+if (document.getElementById("Allplants")) {
+    import("./render.js");
+}
 const click = document.getElementById("add");
 const form = document.getElementById("plantForm")
 const cancel = document.getElementById("cancel");

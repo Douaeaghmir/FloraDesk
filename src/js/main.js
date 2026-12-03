@@ -44,3 +44,36 @@ document.addEventListener("click", async function (event) {
         document.getElementById("editOverlay").classList.remove("hidden");
     }
 })
+
+const nameInput = document.getElementById("name");
+const scientificNameInput =  document.getElementById("scientificName");
+const categoryInput = document.getElementById("category");
+const expositionInput = document.getElementById("exposition")
+const wateringInput = document.getElementById("watering");
+const quantityInput = document.getElementById("quantity");
+const priceInput = document.getElementById("price");
+const imageInput = document.getElementById("image");
+
+
+form.addEventListener("submit" , async function (event) {
+    event.preventDefault();
+
+    const data = await fetchdata();
+
+    const flowers = data.plants;
+
+    const newPlant = {
+        id : `plt-${flowers.length + 1}`,
+        name : nameInput.value,
+        scientificName : scientificNameInput.value,
+        category : categoryInput.value ,
+        exposition : expositionInput.value,
+        watering : wateringInput.value,
+        quantity : Number(quantityInput.value),
+        price : Number(priceInput.value),
+        image : imageInput.value
+    }
+    flowers.push(newPlant);
+    saveFlowers(flowers);
+
+})

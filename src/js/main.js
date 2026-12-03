@@ -14,7 +14,6 @@ if (click && form && cancel) {
         form.classList.add("hidden");
     })
 }
-
 if (cancelEdit && editOverlay) {
     cancelEdit.addEventListener("click", function () {
         editOverlay.classList.add("hidden");

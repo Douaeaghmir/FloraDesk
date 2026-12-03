@@ -1,5 +1,6 @@
 import { fetchdata } from "./api.js";
-
+import { filterPlants } from "./filters.js";
+import { sortPlants } from "./sort.js";
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
@@ -26,30 +27,21 @@ function displayCards(plants) {
         Allplants.innerHTML += dislayCards(flower);
     });
 }
-
 affAllCards();
-function filterPlants() {
-    let filteredFlowers = flowers;
-
-    const searchValue = searchInput.value.toLowerCase();
-
-    filteredFlowers = filteredFlowers.filter(flower =>
-        flower.name.toLowerCase().includes(searchValue)
+function updatePlants() {
+    let filteredFlowers = filterPlants(
+        flowers,
+        searchInput.value,
+        categoryFilter.value
     );
 
-    const categoryValue = categoryFilter.value;
-
-    if (categoryValue !== "all") {
-        filteredFlowers = filteredFlowers.filter(flower =>
-            flower.category === categoryValue
-        );
-    }
+    filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
 
     displayCards(filteredFlowers);
 }
-
-searchInput.addEventListener("input", filterPlants);
-categoryFilter.addEventListener("change", filterPlants);
+searchInput.addEventListener("input", updatePlants);
+categoryFilter.addEventListener("change", updatePlants);
+sortOrder.addEventListener("change", updatePlants);
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">

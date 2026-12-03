@@ -1,4 +1,4 @@
-import { fetchdata , saveFlowers } from "./api.js";
+import { fetchdata, saveFlowers } from "./api.js";
 // import "./modifierPlant.js"
 if (document.getElementById("Allplants")) {
     import("./render.js");
@@ -46,7 +46,7 @@ document.addEventListener("click", async function (event) {
 })
 
 const nameInput = document.getElementById("name");
-const scientificNameInput =  document.getElementById("scientificName");
+const scientificNameInput = document.getElementById("scientificName");
 const categoryInput = document.getElementById("category");
 const expositionInput = document.getElementById("exposition")
 const wateringInput = document.getElementById("watering");
@@ -55,7 +55,7 @@ const priceInput = document.getElementById("price");
 const imageInput = document.getElementById("image");
 
 
-form.addEventListener("submit" , async function (event) {
+form.addEventListener("submit", async function (event) {
     // event.preventDefault();
 
     const data = await fetchdata();
@@ -63,15 +63,15 @@ form.addEventListener("submit" , async function (event) {
     const flowers = data.plants;
 
     const newPlant = {
-        id : `plt-${flowers.length + 1}`,
-        name : nameInput.value,
-        scientificName : scientificNameInput.value,
-        category : categoryInput.value ,
-        exposition : expositionInput.value,
-        watering : wateringInput.value,
-        quantity : Number(quantityInput.value),
-        price : Number(priceInput.value),
-        image : imageInput.value
+        id: `plt-${flowers.length + 1}`,
+        name: nameInput.value,
+        scientificName: scientificNameInput.value,
+        category: categoryInput.value,
+        exposition: expositionInput.value,
+        watering: wateringInput.value,
+        quantity: Number(quantityInput.value),
+        price: Number(priceInput.value),
+        image: imageInput.value
     }
     flowers.push(newPlant);
     saveFlowers(flowers);
@@ -108,3 +108,19 @@ editForm.addEventListener("submit", async function (event) {
 
     window.location.reload();
 });
+
+document.addEventListener("click", async function (event) {
+    if (event.target.classList.contains("btn-delete")) {
+        const id = event.target.dataset.id;
+
+        const data = await fetchdata();
+        const flowers = data.plants;
+
+        const newFlowers = flowers.filter(plant => plant.id !== id);
+
+        saveFlowers(newFlowers);
+
+        window.location.reload();
+    }
+
+})

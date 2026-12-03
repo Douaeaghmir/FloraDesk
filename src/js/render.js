@@ -1,10 +1,18 @@
 import { fetchdata } from "./api.js";
 import { sortPlants } from "./sort.js";
 import { filterPlants } from "./filters.js";
+import { paginationPlant } from "./pagination.js"
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const sortOrder = document.getElementById("sortOrder");
+
+const prevPage = document.getElementById("prevPage");
+const nextPage = document.getElementById("nextPage");
+const pageInfo = document.getElementById("pageInfo");
+
+let current = 1;
+let NumOfPage = 9;
 let flowers = [];
 
 async function affAllCards() {
@@ -12,7 +20,7 @@ async function affAllCards() {
 
     flowers = data.plants;
 
-    displayCards(flowers);
+    updatePlants();
 }
 function displayCards(plants) {
     Allplants.innerHTML = "";
@@ -29,6 +37,8 @@ function displayCards(plants) {
     });
 }
 affAllCards();
+let totalPages = 1;
+
 function updatePlants() {
     let filteredFlowers = filterPlants(
         flowers,
@@ -38,8 +48,37 @@ function updatePlants() {
 
     filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
 
-    displayCards(filteredFlowers);
+    totalPages = Math.ceil(filteredFlowers.length / NumOfPage);
+
+    if (current > totalPages) {
+        current = totalPages || 1;
+    }
+    const paginatedFlowers = paginationPlant(
+        filteredFlowers,
+        current,
+        NumOfPage
+    );
+
+    displayCards(paginatedFlowers);
+
+    pageInfo.textContent = `Page ${current} / ${totalPages || 1}`;
+
+    prevPage.disabled = current=== 1;
+    nextPage.disabled = current >= totalPages || totalPages === 0;
 }
+prevPage.addEventListener("click", () => {
+    if (current > 1) {
+        current--;
+        updatePlants();
+    }
+});
+
+nextPage.addEventListener("click", () => {
+    if (current < totalPages) {
+        current++;
+        updatePlants();
+    }
+});
 searchInput.addEventListener("input", updatePlants);
 categoryFilter.addEventListener("change", updatePlants);
 sortOrder.addEventListener("change", updatePlants);

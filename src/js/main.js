@@ -1,4 +1,5 @@
 import { fetchdata, saveFlowers } from "./api.js";
+import { validForm } from "./validation.js";
 // import "./modifierPlant.js"
 if (document.getElementById("Allplants")) {
     import("./render.js");
@@ -54,10 +55,13 @@ const quantityInput = document.getElementById("quantity");
 const priceInput = document.getElementById("price");
 const imageInput = document.getElementById("image");
 
-
+if(form)
+{
 form.addEventListener("submit", async function (event) {
     // event.preventDefault();
-
+    const valid = validForm(nameInput.value, scientificNameInput.value, quantityInput.value, priceInput.value, imageInput.value)
+    if (!valid)
+        return;
     const data = await fetchdata();
 
     const flowers = data.plants;
@@ -77,15 +81,19 @@ form.addEventListener("submit", async function (event) {
     saveFlowers(flowers);
 
 })
+}
 // window.addEventListener("load", function () {
 //     console.log(document.getElementById("editForm"));
 // });
 
 const editForm = document.getElementById("editForm");
-
+if(editForm)
+{
 editForm.addEventListener("submit", async function (event) {
     event.preventDefault();
-
+    const valid = validForm(nameInput.value, scientificNameInput.value, quantityInput.value, priceInput.value, imageInput.value)
+    if (!valid)
+        return;
     const data = await fetchdata();
     const flowers = data.plants;
 
@@ -108,7 +116,7 @@ editForm.addEventListener("submit", async function (event) {
 
     window.location.reload();
 });
-
+}
 document.addEventListener("click", async function (event) {
     if (event.target.classList.contains("btn-delete")) {
         const confirmation = confirm("Are you sure you want to delete this plant?");

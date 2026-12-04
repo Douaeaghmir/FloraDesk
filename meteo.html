@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Document</title>
 </head>
+
 <body>
     <header class="bg-white border shadow-sm flex justify-around">
         <div class="flex items-center">
@@ -13,27 +15,36 @@
             <h2 class="font-bold text-lg">Flore & Farme</h3>
         </div>
         <nav class="flex items-center justify-between gap-4 list-none">
-            <li> <a href="index.html" >Accueil</a></li>
+            <li> <a href="index.html">Accueil</a></li>
             <li> <a href="meteo.html" class="text-pink-400  border-b border-pink-400">Météo</a></li>
         </nav>
     </header>
-    <div class="flex items-center gap-2 justify-center">
-    <h1 class="text-7xl text-yellow-400">Weather</h1>
-    <h2 class="text-7xl text-sky-400">Today</h2>
-    <img src="src/img/weather.jpeg" alt="weather" class="h-[100px] w-[100px]">
-    </div>
-    <footer class="bg-pink-100">
-        <div class="flex items-center justify-between mx-8">
-            <div class="flex items-center ">
-                <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
-                <p class="font-['poppins']">"Every seed holds a promise, and every plant tells a story."</p>
-            </div>
-            <div class="text-gray-400">&copy; 2026 Flore & Farme</div>
-            <nav class="flex items-center  gap-4 list-none">
-                <li> <a href="index.html">Accueil</a></li>
-                <li> <a href="meteo.html" class="text-pink-400  border-b border-pink-400">Météo</a></li>
-            </nav>
+    <main class="flex-1 container mx-auto px-4 py-8">
+        <div class="flex items-center justify-center gap-2 mb-3">
+            <h1 class="text-5xl font-bold text-yellow-400">
+                Weather
+            </h1>
+            <h2 class="text-5xl font-bold text-sky-400">
+                Today
+            </h2>
+            <img src="src/img/weather.jpeg" alt="weather" class="h-[100px] w-[100px]">
         </div>
-    </footer>
+        <p class="text-center text-gray-500 mb-8">
+            Check the weather conditions for your nursery.
+        </p>
+        <footer class="bg-pink-100">
+            <div class="flex items-center justify-between mx-8">
+                <div class="flex items-center ">
+                    <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
+                    <p class="font-['poppins']">"Every seed holds a promise, and every plant tells a story."</p>
+                </div>
+                <div class="text-gray-400">&copy; 2026 Flore & Farme</div>
+                <nav class="flex items-center  gap-4 list-none">
+                    <li> <a href="index.html">Accueil</a></li>
+                    <li> <a href="meteo.html" class="text-pink-400  border-b border-pink-400">Météo</a></li>
+                </nav>
+            </div>
+        </footer>
 </body>
+
 </html>

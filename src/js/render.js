@@ -7,6 +7,13 @@ const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
 const sortOrder = document.getElementById("sortOrder");
+
+const prevPage = document.getElementById("prevPage");
+const nextPage = document.getElementById("nextPage");
+const pageInfo = document.getElementById("pageInfo");
+
+let current = 1;
+let NumOfPage = 9;
 let flowers = [];
 
 async function affAllCards() {
@@ -14,7 +21,7 @@ async function affAllCards() {
 
     flowers = data.plants;
 
-    displayCards(flowers);
+    updatePlants();
 }
 function displayCards(plants) {
     Allplants.innerHTML = "";
@@ -30,31 +37,52 @@ function displayCards(plants) {
         Allplants.innerHTML += dislayCards(flower);
     });
 }
-
 affAllCards();
-function filterPlants() {
-    let filteredFlowers = flowers;
+let totalPages = 1;
 
-    const searchValue = searchInput.value.toLowerCase();
-
-    filteredFlowers = filteredFlowers.filter(flower =>
-        flower.name.toLowerCase().includes(searchValue)
+function updatePlants() {
+    let filteredFlowers = filterPlants(
+        flowers,
+        searchInput.value,
+        categoryFilter.value
     );
 
-    const categoryValue = categoryFilter.value;
-
-    if (categoryValue !== "all") {
-        filteredFlowers = filteredFlowers.filter(flower =>
-            flower.category === categoryValue
-        );
-    }
     filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
-    displayCards(filteredFlowers);
-}
 
-searchInput.addEventListener("input", filterPlants);
-categoryFilter.addEventListener("change", filterPlants);
-sortOrder.addEventListener("change", filterPlants);
+    totalPages = Math.ceil(filteredFlowers.length / NumOfPage);
+
+    if (current > totalPages) {
+        current = totalPages || 1;
+    }
+    const paginatedFlowers = paginationPlant(
+        filteredFlowers,
+        current,
+        NumOfPage
+    );
+
+    displayCards(paginatedFlowers);
+
+    pageInfo.textContent = `Page ${current} / ${totalPages || 1}`;
+
+    prevPage.disabled = current=== 1;
+    nextPage.disabled = current >= totalPages || totalPages === 0;
+}
+prevPage.addEventListener("click", () => {
+    if (current > 1) {
+        current--;
+        updatePlants();
+    }
+});
+
+nextPage.addEventListener("click", () => {
+    if (current < totalPages) {
+        current++;
+        updatePlants();
+    }
+});
+searchInput.addEventListener("input", updatePlants);
+categoryFilter.addEventListener("change", updatePlants);
+sortOrder.addEventListener("change", updatePlants);
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">
@@ -78,7 +106,7 @@ function dislayCards(flower) {
         </div>
                 <div class="p-4 flex items-center justify-between">
         <button  data-id="${flower.id}" class="btn-edit border border-green-100 bg-green-100 px-6 py-1 rounded text-green-600 hover:text-green-100 hover:bg-green-600">Edit</button>
-        <button class="border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
+        <button data-id="${flower.id}" class="btn-delete border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
         </div>
     </div>`
 }

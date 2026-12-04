@@ -1,16 +1,22 @@
 export async function fetchdata() {
     try {
-        console.log("Chargement des données...");
+        const saveFlowers = localStorage.getItem("flowers")
+
+        if(saveFlowers !== null)
+        {
+            return {
+                plants : JSON.parse(saveFlowers)
+            }
+        }
+        // console.log("Chargement des données...");
         const response = await fetch("./data/flowers.json")
 
         if (!response.ok) {
             throw new Error("Erreur lors du chargement !");
         }
-        const flowers = await response.json();
-        console.log("Données chargées avec succès !");
-
-        return flowers;
+        const data = await response.json();
         // console.log(data.plants)
+        console.log(data.plants)
         localStorage.setItem("flowers" , JSON.stringify(data.plants))
         // console.log("Données chargées avec succès !");
 
@@ -18,6 +24,9 @@ export async function fetchdata() {
     }
     catch(error){
         console.log("erreur : " , error.message);
-        return [];
+        return {plants: []};
     }
+}
+export function saveFlowers(flowers) {
+    localStorage.setItem("flowers", JSON.stringify(flowers));
 }

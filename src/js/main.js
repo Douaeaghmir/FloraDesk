@@ -111,17 +111,20 @@ editForm.addEventListener("submit", async function (event) {
 
 document.addEventListener("click", async function (event) {
     if (event.target.classList.contains("btn-delete")) {
-        const id = event.target.dataset.id;
+        const confirmation = confirm("Are you sure you want to delete this plant?");
+        if (confirmation) {
+            const id = event.target.dataset.id;
 
-        const data = await fetchdata();
-        const flowers = data.plants;
+            const data = await fetchdata();
+            const flowers = data.plants;
 
-        alert("are you sure");
-        const newFlowers = flowers.filter(plant => plant.id !== id);
+            const newFlowers = flowers.filter(plant => plant.id !== id);
 
-        saveFlowers(newFlowers);
+            saveFlowers(newFlowers);
 
-        window.location.reload();
+            window.location.reload();
+        }
     }
+
 
 })

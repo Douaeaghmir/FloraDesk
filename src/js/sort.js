@@ -12,8 +12,12 @@ export function sortPlants(plants, sortValue) {
         );
     }
     else if(sortValue === "high")
-        return[...plants].sort((a,b) => b.price - a.price)
+        return[...plants].sort((a,b) => b.quantity - a.quantity)
     else if(sortValue === "low")
+        return[...plants].sort((a,b) => a.quantity - b.quantity)
+    else if(sortValue === "expensive")
+        return[...plants].sort((a,b) => b.price - a.price)
+    else if(sortValue === "cheap")
         return[...plants].sort((a,b) => a.price - b.price)
     return plants;
 }

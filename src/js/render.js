@@ -1,45 +1,88 @@
 import { fetchdata } from "./api.js";
+import { sortPlants } from "./sort.js";
+import { filterPlants } from "./filters.js";
+import { paginationPlant } from "./pagination.js"
+import "./api.js"
+const Allplants = document.getElementById("Allplants");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortOrder = document.getElementById("sortOrder");
 
-const aromatiques = document.getElementById("Aromatique");
-const interieur = document.getElementById("Plante_d'intérieur");
-const arbre = document.getElementById("Arbre_fruitier");
-const Succulente = document.getElementById("Succulente");
-const ornementale = document.getElementById("Plante_ornementale");
+const prevPage = document.getElementById("prevPage");
+const nextPage = document.getElementById("nextPage");
+const pageInfo = document.getElementById("pageInfo");
+
+let current = 1;
+let NumOfPage = 9;
+let flowers = [];
 
 async function affAllCards() {
     const data = await fetchdata();
-    const flowers = data.plants;
-    console.log(flowers)
-    const categories = category(flowers);
 
-    categories.aromatiques.forEach(flower => {
-        aromatiques.innerHTML += dislayCards(flower);
+    flowers = data.plants;
+
+    updatePlants();
+}
+function displayCards(plants) {
+    Allplants.innerHTML = "";
+    if (plants.length === 0) {
+        Allplants.innerHTML = `
+            <p class="col-span-full text-center text-gray-500 text-lg font-semibold py-10">
+                Aucune plante trouvée 🌱
+            </p>
+        `;
+        return;
+    }
+    plants.forEach(flower => {
+        Allplants.innerHTML += dislayCards(flower);
     });
-    categories.interieur.forEach(flower => {
-        interieur.innerHTML += dislayCards(flower);
-    })
-    categories.arbre.forEach(flower => {
-        arbre.innerHTML += dislayCards(flower);
-    })
-    categories.Succulente.forEach(flower => {
-        Succulente.innerHTML += dislayCards(flower);
-    })
-    categories.ornementale.forEach(flower => {
-        ornementale.innerHTML += dislayCards(flower);
-    })
 }
 affAllCards();
+let totalPages = 1;
 
-function category(flowers) {
-    const aromatiques = flowers.filter(flower => flower.category === "Aromatique")
-    const interieur = flowers.filter(flower => flower.category === "Plante d'intérieur")
-    const arbre = flowers.filter(flower => flower.category === "Arbre fruitier")
-    const Succulente = flowers.filter(flower => flower.category === "Succulente")
-    const ornementale = flowers.filter(flower => flower.category === "Plante ornementale")
+function updatePlants() {
+    let filteredFlowers = filterPlants(
+        flowers,
+        searchInput.value,
+        categoryFilter.value
+    );
 
-    return { aromatiques, interieur, arbre, Succulente, ornementale }
+    filteredFlowers = sortPlants(filteredFlowers, sortOrder.value);
+
+    totalPages = Math.ceil(filteredFlowers.length / NumOfPage);
+
+    if (current > totalPages) {
+        current = totalPages || 1;
+    }
+    const paginatedFlowers = paginationPlant(
+        filteredFlowers,
+        current,
+        NumOfPage
+    );
+
+    displayCards(paginatedFlowers);
+
+    pageInfo.textContent = `Page ${current} / ${totalPages || 1}`;
+
+    prevPage.disabled = current=== 1;
+    nextPage.disabled = current >= totalPages || totalPages === 0;
 }
+prevPage.addEventListener("click", () => {
+    if (current > 1) {
+        current--;
+        updatePlants();
+    }
+});
 
+nextPage.addEventListener("click", () => {
+    if (current < totalPages) {
+        current++;
+        updatePlants();
+    }
+});
+searchInput.addEventListener("input", updatePlants);
+categoryFilter.addEventListener("change", updatePlants);
+sortOrder.addEventListener("change", updatePlants);
 function dislayCards(flower) {
     return `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300 mx-10">
@@ -63,7 +106,7 @@ function dislayCards(flower) {
         </div>
                 <div class="p-4 flex items-center justify-between">
         <button  data-id="${flower.id}" class="btn-edit border border-green-100 bg-green-100 px-6 py-1 rounded text-green-600 hover:text-green-100 hover:bg-green-600">Edit</button>
-        <button class="border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
+        <button data-id="${flower.id}" class="btn-delete border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
         </div>
     </div>`
 }

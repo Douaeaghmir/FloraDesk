@@ -1,11 +1,8 @@
 import { fetchdata } from "./api.js";
 import { sortPlants } from "./sort.js";
-<<<<<<< Updated upstream
-=======
 import { filterPlants } from "./filters.js";
 import { paginationPlant } from "./pagination.js"
 import "./api.js"
->>>>>>> Stashed changes
 const Allplants = document.getElementById("Allplants");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");

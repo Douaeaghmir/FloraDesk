@@ -1,4 +1,5 @@
 import { fetchdata, saveFlowers } from "./api.js";
+import { validForm } from "./validation.js";
 // import "./modifierPlant.js"
 if (document.getElementById("Allplants")) {
     import("./render.js");
@@ -54,10 +55,13 @@ const quantityInput = document.getElementById("quantity");
 const priceInput = document.getElementById("price");
 const imageInput = document.getElementById("image");
 
-
+if(form)
+{
 form.addEventListener("submit", async function (event) {
     // event.preventDefault();
-
+    const valid = validForm(nameInput.value, scientificNameInput.value, quantityInput.value, priceInput.value, imageInput.value)
+    if (!valid)
+        return;
     const data = await fetchdata();
 
     const flowers = data.plants;
@@ -77,38 +81,48 @@ form.addEventListener("submit", async function (event) {
     saveFlowers(flowers);
 
 })
+}
 // window.addEventListener("load", function () {
 //     console.log(document.getElementById("editForm"));
 // });
-
+const editname = document.getElementById("editName");
+const editSCname = document.getElementById("editScientificName")
+const editCategory = document.getElementById("editCategory");
+const editQuantity = document.getElementById("editQuantity");
+const editprice = document.getElementById("editPrice")
+const editimg = document.getElementById("editImage")
 const editForm = document.getElementById("editForm");
-
+if(editForm)
+{
 editForm.addEventListener("submit", async function (event) {
     event.preventDefault();
-
+    const valid = validForm(editname.value, editSCname.value, editQuantity.value, editprice.value, editimg.value)
+    if (!valid)
+        return;
     const data = await fetchdata();
     const flowers = data.plants;
 
     const id = editForm.dataset.id;
     const plant = flowers.find(p => p.id === id);
 
-    plant.name = document.getElementById("editName").value;
-    plant.scientificName = document.getElementById("editScientificName").value;
-    plant.category = document.getElementById("editCategory").value;
+    plant.name = editname.value;
+    plant.scientificName = editSCname.value;
+    plant.category = editCategory.value;
     plant.exposition = document.getElementById("editExposition").value;
     plant.watering = document.getElementById("editWatering").value;
-    plant.quantity = Number(document.getElementById("editQuantity").value);
-    plant.price = Number(document.getElementById("editPrice").value);
-    plant.image = document.getElementById("editImage").value;
+    plant.quantity = Number(editQuantity.value);
+    plant.price = Number(editprice.value);
+    plant.image = editimg.value;
 
     saveFlowers(flowers);
-
+//     console.log("Updated plant:", plant);
+// console.log("LocalStorage:", JSON.parse(localStorage.getItem("flowers")));
     editForm.reset();
     document.getElementById("editOverlay").classList.add("hidden");
 
     window.location.reload();
 });
-
+}
 document.addEventListener("click", async function (event) {
     if (event.target.classList.contains("btn-delete")) {
         const confirmation = confirm("Are you sure you want to delete this plant?");
@@ -125,6 +139,4 @@ document.addEventListener("click", async function (event) {
             window.location.reload();
         }
     }
-
-
 })

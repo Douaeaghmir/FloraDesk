@@ -1,12 +1,10 @@
+import { fetchdata } from "./api.js";
 const card = document.getElementById("cards")
- function aff()
-{
-const movie = fetch("./data/flowers.json")
-    .then(response => response.json())
-    .then(data =>
-
-        data.plants.slice(0 , 3).forEach(plant => {
-            card.innerHTML += `
+async function aff() {
+    const data = await fetchdata()
+      card.innerHTML = "";
+    data.plants.slice(0, 3).forEach(plant => {
+        card.innerHTML += `
     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-green-100 hover:shadow-lg transition duration-300">
 
         <img src="${plant.image}" alt="${plant.name}"
@@ -31,8 +29,7 @@ const movie = fetch("./data/flowers.json")
         <button data-id="${plant.id}" class="btn-edit border border-green-100 bg-green-100 px-6 py-1 rounded text-green-600 hover:text-green-100 hover:bg-green-600">Edit</buttom>
         <button  data-id="${plant.id}" class="btn-delete border border-pink-100 bg-pink-100 px-6 py-1 rounded text-pink-600 hover:text-pink-100 hover:bg-pink-600">Delete</button>
         </div>
-    </div>`     
-        })
-    )
+    </div>`
+    })
 }
 aff();

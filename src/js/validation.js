@@ -1,5 +1,5 @@
 export function validForm(nameInput, scientificNameInput, quantityInput, priceInput, imageInput) {
-    const name = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+    const name =/^[\p{L}\s'-]{2,50}$/u;
     const scName = /^[A-Za-z\s.-]{2,100}$/;
     const quantity = /^\d+$/;
     const price = /^\d+(\.\d{1,2})?$/;

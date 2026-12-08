@@ -8,27 +8,39 @@
     <title>Document</title>
 </head>
 
-<body>
-    <header class="bg-white border shadow-sm flex justify-around">
+<body class="m-0 min-h-screen flex flex-col">
+    <header class="bg-white border shadow-sm flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 py-2">
+
         <div class="flex items-center">
-            <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
-            <h2 class="font-bold text-lg">Flore & Farme</h3>
+            <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-12 h-12 sm:w-[70px] sm:h-[70px]">
+
+            <h2 class="font-bold text-base sm:text-lg">
+                Flore & Farme
+            </h2>
         </div>
-        <nav class="flex items-center justify-between gap-4 list-none">
-            <li> <a href="index.html">Accueil</a></li>
-            <li> <a href="meteo.html" class="text-pink-400  border-b border-pink-400">Météo</a></li>
+        <nav class="flex items-center gap-6 py-3 sm:py-0">
+            <a href="index.html" class="hover:text-pink-400 transition">
+                Accueil
+            </a>
+            <a href="meteo.html" class="text-pink-400 border-b border-pink-400">
+                Météo
+            </a>
         </nav>
     </header>
     <main class="flex-1 container mx-auto px-4 py-8">
-        <div class="flex items-center justify-center gap-2 mb-3">
-            <h1 class="text-5xl font-bold text-yellow-400">
+
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6 px-2">
+            <h1 class="text-3xl sm:text-5xl font-bold text-yellow-400">
                 Weather
             </h1>
-            <h2 class="text-5xl font-bold text-sky-400">
+
+            <h2 class="text-3xl sm:text-5xl font-bold text-sky-400">
                 Today
             </h2>
-            <img src="src/img/weather.jpeg" alt="weather" class="h-[100px] w-[100px]">
+
+            <img src="src/img/weather.jpeg" alt="weather" class="h-14 w-14 sm:h-[100px] sm:w-[100px] object-contain">
         </div>
+
         <p class="text-center text-gray-500 mb-8">
             Check the weather conditions for your nursery.
         </p>

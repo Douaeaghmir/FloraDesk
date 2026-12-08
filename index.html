@@ -9,35 +9,47 @@
 </head>
 
 <body>
-    <header class="bg-white border shadow-sm flex justify-around">
+    <header class="bg-white border shadow-sm flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 py-2">
         <div class="flex items-center">
-            <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
-            <h2 class="font-bold text-lg">Flore & Farme</h3>
+            <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-12 h-12 sm:w-[70px] sm:h-[70px]">
+            <h2 class="font-bold text-base sm:text-lg">
+                Flore & Farme
+            </h2>
         </div>
-        <nav class="flex items-center justify-between gap-4 list-none">
-            <li> <a href="index.html" class="text-pink-400  border-b border-pink-400">Accueil</a></li>
-            <li> <a href="meteo.html">Météo</a></li>
+        <nav class="flex items-center gap-6 py-3 sm:py-0">
+            <a href="index.html" class="text-pink-400 border-b border-pink-400">
+                Accueil
+            </a>
+            <a href="meteo.html" class="hover:text-pink-400 transition">
+                Météo
+            </a>
         </nav>
     </header>
-    <section class="bg-[url('src/img/dash.jpeg')] h-[200px] bg-cover w-full">
-        <div class="flex items-center justify-around gap-4">
-            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
-                <img src="src/img/exchnage.jpeg" alt="plant" class="h-[50px] w-[50px] flex justify-self-start">
-                <p class="font-bold text-lg" id="all">0</p>
-                <p class="font-bold text-lg">P</p>
-            </span>
-            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
-                <img src="src/img/box.png" alt="box" class="h-[50px] w-[50px] flex justify-self-start">
-                <p class="font-bold text-lg" id="total">0</p>
-                <p class="font-bold text-lg">Q.T</p>
-            </span>
-            <span class="bg-white border rounded shadow-sm mt-16 flex items-center gap-2 px-4">
-                <img src="src/img/piggybank.jpeg" alt="moneybig" class="h-[50px] w-[50px] flex justify-self-start">
-                <p class="font-bold text-lg" id="moneytotal">0</p>
-                <p class="font-bold text-lg">DH</p>
-            </span>
+    
+<section class="bg-[url('src/img/dash.jpeg')] min-h-[200px] bg-cover bg-center w-full py-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 px-4 sm:px-8 max-w-5xl mx-auto">
+
+        <div class="bg-white border rounded shadow-sm flex items-center gap-3 px-4 py-3">
+            <img src="src/img/exchnage.jpeg" alt="plant"
+                 class="h-10 w-10 sm:h-[50px] sm:w-[50px] object-contain">
+            <p class="font-bold text-lg" id="all">0</p>
+            <p class="font-bold text-lg">P</p>
         </div>
-    </section>
+        <div class="bg-white border rounded shadow-sm flex items-center gap-3 px-4 py-3">
+            <img src="src/img/box.png" alt="box"
+                 class="h-10 w-10 sm:h-[50px] sm:w-[50px] object-contain">
+            <p class="font-bold text-lg" id="total">0</p>
+            <p class="font-bold text-lg">Q.T</p>
+        </div>
+        <div class="bg-white border rounded shadow-sm flex items-center gap-3 px-4 py-3">
+            <img src="src/img/piggybank.jpeg" alt="money"
+                 class="h-10 w-10 sm:h-[50px] sm:w-[50px] object-contain">
+            <p class="font-bold text-lg" id="moneytotal">0</p>
+            <p class="font-bold text-lg">DH</p>
+        </div>
+    </div>
+</section>
+
     <main>
         <section>
             <div class="bg-green-50 py-12 px-8 md:px-16">
@@ -108,7 +120,7 @@
         </div>
     </main>
     <footer class="bg-pink-100">
-        <div class="flex items-center justify-between mx-8">
+        <div class="flex flex-col md:flex-row items-center justify-between mx-8 py-4 gap-3">
             <div class="flex items-center ">
                 <img src="src/img/PinkFlower.png" alt="PinkFlower" class="w-[70px] h-[70px]">
                 <p class="font-['poppins']">"Every seed holds a promise, and every plant tells a story."</p>

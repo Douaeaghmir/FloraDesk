@@ -58,7 +58,6 @@ const imageInput = document.getElementById("image");
 if(form)
 {
 form.addEventListener("submit", async function (event) {
-    // event.preventDefault();
     const valid = validForm(nameInput.value, scientificNameInput.value, quantityInput.value, priceInput.value, imageInput.value)
     if (!valid)
         return;
@@ -82,9 +81,6 @@ form.addEventListener("submit", async function (event) {
 
 })
 }
-// window.addEventListener("load", function () {
-//     console.log(document.getElementById("editForm"));
-// });
 const editname = document.getElementById("editName");
 const editSCname = document.getElementById("editScientificName")
 const editCategory = document.getElementById("editCategory");
@@ -115,8 +111,6 @@ editForm.addEventListener("submit", async function (event) {
     plant.image = editimg.value;
 
     saveFlowers(flowers);
-//     console.log("Updated plant:", plant);
-// console.log("LocalStorage:", JSON.parse(localStorage.getItem("flowers")));
     editForm.reset();
     document.getElementById("editOverlay").classList.add("hidden");
 

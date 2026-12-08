@@ -8,17 +8,14 @@ export async function fetchdata() {
                 plants : JSON.parse(saveFlowers)
             }
         }
-        // console.log("Chargement des données...");
         const response = await fetch("./data/flowers.json")
 
         if (!response.ok) {
             throw new Error("Erreur lors du chargement !");
         }
         const data = await response.json();
-        // console.log(data.plants)
         console.log(data.plants)
         localStorage.setItem("flowers" , JSON.stringify(data.plants))
-        // console.log("Données chargées avec succès !");
 
         return data;
     }
